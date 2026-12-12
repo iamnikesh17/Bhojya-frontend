@@ -81,3 +81,11 @@ export function getErrorMessage(error: unknown): string {
   if (isApiError(error)) return error.message;
   return "Something went wrong. Please try again.";
 }
+
+/** True when the user is simply not logged in (missing or expired cookie). */
+export function isUnauthorizedError(error: unknown): boolean {
+  return (
+    isApiError(error) &&
+    (error.is(ERROR_CODES.UNAUTHORIZED) || error.statusCode === 401)
+  );
+}

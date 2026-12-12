@@ -67,7 +67,6 @@ export function LoginForm({ defaultEmail = "" }: LoginFormProps) {
     loginMutation.mutate(values, {
       onSuccess: (response) => {
         toast.success(response.message);
-        router.replace(ROUTES.dashboard);
       },
       onError: (error) => handleLoginError(error, values),
     });
