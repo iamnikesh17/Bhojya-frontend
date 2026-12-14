@@ -10,7 +10,7 @@ export default function ProtectedLayout({
     <AuthGuard>
       <div className="flex min-h-svh flex-col">
         <AppHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 mt-4">{children}</main>
       </div>
     </AuthGuard>
   );
