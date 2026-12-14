@@ -5,4 +5,5 @@ export const ROUTES = {
   verify: "/verify",
   dashboard: "/dashboard",
   restaurants: "/restaurants",
+  staff: "/staff",
 };

@@ -19,6 +19,13 @@ export function AppHeader() {
           >
             Restaurants
           </Link>
+
+          <Link
+            href={ROUTES.staff}
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            Staff
+          </Link>
         </div>
         <UserMenu />
       </div>
