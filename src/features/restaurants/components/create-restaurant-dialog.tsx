@@ -33,6 +33,7 @@ import {
   createRestaurantSchema,
   type CreateRestaurantInput,
 } from "../schemas/restaurant.schema";
+import { useActiveRestaurantStore } from "../store/active-restaurant.store";
 
 const EMPTY_FORM: CreateRestaurantInput = {
   name: "",
@@ -63,6 +64,9 @@ export function CreateRestaurantDialog() {
       onSuccess: (response) => {
         toast.success(response.message);
         handleOpenChange(false);
+        useActiveRestaurantStore
+          .getState()
+          .setActiveRestaurantId(response.data.id);
         // No manual list update: useCreateRestaurant invalidated the list, so it refetches.
       },
       onError: (error) => {
