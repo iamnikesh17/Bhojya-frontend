@@ -1,6 +1,6 @@
 import { env } from "@/config/env";
 import { ApiError, ERROR_CODES, toApiError } from "./api-error";
-import type { ApiResponse } from "./types";
+import type { ApiResponse, PaginatedResponse } from "./types";
 
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
@@ -70,6 +70,14 @@ export const api = {
     path: string,
     options?: Omit<RequestOptions, "method" | "body">,
   ) => request<TData>(path, { ...options, method: "GET" }),
+
+  getPage: <TItem>(
+    path: string,
+    options?: Omit<RequestOptions, "method" | "body">,
+  ) =>
+    request<TItem[]>(path, { ...options, method: "GET" }) as Promise<
+      PaginatedResponse<TItem>
+    >,
 
   post: <TData = undefined>(
     path: string,
