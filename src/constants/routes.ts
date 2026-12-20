@@ -6,4 +6,5 @@ export const ROUTES = {
   dashboard: "/dashboard",
   restaurants: "/restaurants",
   staff: "/staff",
+  menu: "/menu",
 };
