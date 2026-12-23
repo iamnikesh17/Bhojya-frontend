@@ -15,6 +15,7 @@ import { getErrorMessage } from "@/lib/api/api-error";
 import { useCategories } from "../hooks/use-categories";
 import { useMenuSearchParams } from "../hooks/use-menu-search-params";
 import { CategoryList } from "./category-list";
+import { ItemPanel } from "./item-panel";
 
 /** Step 1: make sure we HAVE a restaurant. Same three states as StaffPanel. */
 export function MenuWorkspace() {
@@ -80,20 +81,20 @@ function MenuBoard({ restaurant }: { restaurant: Restaurant }) {
         canManage={canManage}
       />
 
-      <section className="rounded-lg border p-6">
-        {selectedCategory ? (
-          <>
-            <h2 className="text-lg font-semibold">{selectedCategory.name}</h2>
-            <p className="text-sm text-muted-foreground">
-              Items arrive in step 3.
-            </p>
-          </>
-        ) : (
+      {selectedCategory ? (
+        // key = category id: a new category gets a fresh panel (the search box empties too).
+        <ItemPanel
+          key={selectedCategory.id}
+          category={selectedCategory}
+          canManage={canManage}
+        />
+      ) : (
+        <section className="rounded-lg border p-6">
           <p className="text-sm text-muted-foreground">
             Pick or create a category to see its items.
           </p>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }
