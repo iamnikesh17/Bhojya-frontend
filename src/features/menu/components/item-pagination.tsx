@@ -20,7 +20,8 @@ export function ItemPagination({
   disabled,
 }: ItemPaginationProps) {
   const { previousPage, nextPage, total, count } = pagination;
-  const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  // page is 0-based (API), the text is 1-based (humans): page 0 shows "1–20".
+  const from = total === 0 ? 0 : page * pageSize + 1;
   const to = from === 0 ? 0 : from + count - 1;
 
   return (

@@ -5,7 +5,7 @@ import { menuKeys } from "../api/menu.keys";
 import type { ItemFilters } from "../types";
 
 /** take=1: we don't want the items, only pagination.total. The smallest possible request. */
-const COUNT_FILTERS: ItemFilters = { page: 1, take: 1, query: "" };
+const COUNT_FILTERS: ItemFilters = { page: 0, take: 1, query: "" }; // page 0 = the first page
 
 /**
  * "How many items does this category have?" for the delete warning.

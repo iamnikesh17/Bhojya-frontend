@@ -58,11 +58,11 @@ export function ItemPanel({ category, canManage }: ItemPanelProps) {
 
     if (items.length === 0) {
       // Past the last page (e.g. after deleting its only item): offer the way back.
-      if (page > 1) {
+      if (page > 0) {
         return (
           <div className="py-8 text-center text-sm text-muted-foreground">
             <p className="mb-3">Nothing on this page.</p>
-            <Button variant="outline" size="sm" onClick={() => setPage(1)}>
+            <Button variant="outline" size="sm" onClick={() => setPage(0)}>
               Go to first page
             </Button>
           </div>
